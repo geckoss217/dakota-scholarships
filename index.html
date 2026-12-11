@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dakota's Scholarship Finder v4.0</title>
+  <title>Dakota's Scholarship Finder v5.0</title>
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
   <style>
     :root {
@@ -719,9 +719,9 @@
 
 <header>
   <div class="header-inner">
-    <div class="eyebrow">Dakota's Scholarship Finder · v4.0</div>
+    <div class="eyebrow">Dakota's Scholarship Finder · v5.0 · Refreshed Dec 2026</div>
     <h1 class="header-title">Find Your <em>Funding.</em></h1>
-    <p class="header-sub">Environmental Engineering · Water Sustainability · Colorado · Class of 2026</p>
+    <p class="header-sub">Environmental Engineering · Water Sustainability · CU Boulder · First Year</p>
     <div class="stats-row">
       <div class="stat-pill"><strong id="totalCount">72</strong> scholarships</div>
       <div class="stat-pill">up to <strong id="totalValue">$0</strong></div>
@@ -742,6 +742,7 @@
       <button class="filter-btn" data-filter="best">⭐ Best Bets</button>
       <button class="filter-btn" data-filter="worth">✓ Worth Applying</button>
       <button class="filter-btn" data-filter="reach">🎯 Reach</button>
+      <button class="filter-btn" data-filter="future">⏭ Sophomore+</button>
       <button class="filter-btn" data-filter="applied">✓ Applied</button>
       <button class="filter-btn" data-filter="archived">📦 Archived</button>
     </div>
@@ -777,7 +778,22 @@
   // SCHOLARSHIP DATA — 60 entries with actual deadline dates
   // ═══════════════════════════════════════════════════════
   const scholarships = [
-    // ── RECOMMENDED (30) ──
+    // ── v5.0 REFRESH (Dec 2026): first-year at CU Boulder ──
+    { name: "CU Boulder Scholarship Application (2027–28)", amount: 0, amountLabel: "Varies", matchScore: 97, winningOdds: 30, tier: "best", school: "CU Boulder", categories: ["CU Boulder", "Engineering", "Must Do"], notes: "#1 priority. One general app in Buff Portal covers every College of Engineering and CEAE department scholarship. Opened Dec 1, 2026; most individual awards close Feb 15–Mar 15, 2027, so aim for Feb 15. Engineering gives priority to financial need, so file the 2027–28 FAFSA too. Results May 1.", list: "2027 Cycle", deadline: "2027-02-15", deadlineEst: false, applicationUrl: "https://www.colorado.edu/scholarships/cuboulder-scholarship-app", requirements: ["Log in to Buff Portal → Scholarships card", "General application (activities, service, work, essays)", "Answer every 'Recommended' opportunity (extra essays / references)", "Browse 'Ours' tab for more matches", "File 2027–28 FAFSA (recommended)"] },
+    { name: "SWE Collegiate Scholars (2027)", amount: 0, amountLabel: "Varies", matchScore: 93, winningOdds: 15, tier: "best", school: "Any", categories: ["Women in STEM", "Engineering", "Must Do"], notes: "Society of Women Engineers track for students entering sophomore year. She won SWE as a high-schooler, so she knows the format. One application is matched against many named SWE awards.", list: "2027 Cycle", deadline: "2027-02-01", deadlineEst: false, applicationUrl: "https://swe.org/scholarships/", requirements: ["SWE online application", "Transcript", "Essay responses", "Recommendation letter(s)", "Resume"] },
+    { name: "ASCE Samuel Fletcher Tapman Student Chapter Scholarship", amount: 0, amountLabel: "Varies", matchScore: 82, winningOdds: 12, tier: "worth", school: "Any", categories: ["Engineering", "Civil/Environmental"], notes: "Needs ASCE student membership (free/cheap through CU's ASCE chapter). Page doesn't state a class-year minimum; email ASCE to confirm first-years qualify before investing time.", list: "2027 Cycle", deadline: "2027-01-15", deadlineEst: false, applicationUrl: "https://www.asce.org/career-growth/awards-and-honors/scholarships/samuel-fletcher-tapman-asce-student-chapter-scholarship", requirements: ["Join ASCE as student member", "Application form", "Transcript", "Essay", "Faculty/chapter advisor recommendation"] },
+    { name: "CU UROP Student Project Grant", amount: 0, amountLabel: "Varies", matchScore: 80, winningOdds: 30, tier: "worth", school: "CU Boulder", categories: ["Research", "CU Boulder", "Water/Sustainability"], notes: "Paid undergrad research for summer 2027 / 2027–28. Needs a faculty mentor (try CEAE water faculty); mentor endorsement due Feb 19. Research on a resume feeds Udall, Goldwater and Hollings later.", list: "2027 Cycle", deadline: "2027-02-12", deadlineEst: false, applicationUrl: "https://www.colorado.edu/urop/", requirements: ["Find faculty mentor", "Project proposal", "Budget", "Mentor endorsement (due Feb 19)"] },
+    { name: "RMWEA Educational Grants (Tony Campman / Bill Martin)", amount: 2500, matchScore: 92, winningOdds: 25, tier: "best", school: "Any", categories: ["Water/Sustainability", "State/Local", "Environmental"], notes: "Rocky Mountain Water Environment Association. Colorado residents in any water-environment field, any class year. Small regional pool. Comes with free RMWEA membership and a conference invite. Deadline has been mid-June; confirm on RMWEA site.", list: "2027 Cycle", deadline: "2027-06-15", deadlineEst: true, applicationUrl: "https://www.rmwea.org/educational_grants_and_opportu.php", requirements: ["Application form", "Proof of fall 2027 enrollment", "Essay", "Recommendation"] },
+    { name: "AWRA Richard A. Herbert Memorial Undergraduate Scholarship", amount: 2000, matchScore: 88, winningOdds: 18, tier: "best", school: "Any", categories: ["Water/Sustainability", "Environmental"], notes: "American Water Resources Association. Full-time undergrads; must be an AWRA member (student rate). 2027–28 window not posted yet; historically spring.", list: "2027 Cycle", deadline: "2027-04-15", deadlineEst: true, applicationUrl: "https://awra.org/Members/Scholarship_and_Awards/Herbert_Scholarship.aspx", requirements: ["AWRA student membership", "Application", "Transcript", "Statement", "Recommendations"] },
+    { name: "ABC Humane Wildlife Women in STEM Scholarship", amount: 1000, matchScore: 78, winningOdds: 10, tier: "worth", school: "Any", categories: ["Women in STEM", "Essay"], notes: "Women at any accredited U.S. college studying STEM. Essay-based; up to 10 awards. Also on her ScholarshipOwl list.", list: "2027 Cycle", deadline: "2027-07-01", deadlineEst: false, applicationUrl: "https://abcwildlife.com/about-us/women-in-stem-scholarship/", requirements: ["Essay", "Proof of enrollment", "Reference letter"] },
+    { name: "AWWA Water Equation Scholarships (2028–29)", amount: 5000, matchScore: 90, winningOdds: 10, tier: "best", school: "Any", categories: ["Water/Sustainability", "Engineering"], notes: "Opens Aug 1, 2027 (date shown is the open date). One AWWA application covers several $5,000 undergrad awards: Water Matters Now, Veolia Vernon D. Lucy III, GFT Forces of Change, Woodard & Curran, Raftelis Leadership, Brown & Caldwell Dave Caldwell.", list: "2027 Cycle", deadline: "2027-08-01", deadlineEst: true, applicationUrl: "https://www.awwa.org/Membership-Volunteering/Students-Young-Professionals/AWWA-Scholarships", requirements: ["AWWA application", "Transcript", "Essay", "Recommendation"] },
+    { name: "Udall Undergraduate Scholarship", amount: 7000, matchScore: 88, winningOdds: 7, tier: "reach", school: "Any", categories: ["Environmental", "Leadership", "Future"], notes: "Sophomores/juniors committed to environmental careers. Requires CU nomination (campus deadline is earlier). Not eligible this year; start building service + leadership record now.", list: "Sophomore+", deadline: "2028-03-01", deadlineEst: true, applicationUrl: "https://www.udall.gov/OurPrograms/Scholarship/Scholarship.aspx", requirements: ["CU nomination", "Application", "Essay on Udall legacy", "3 recommendations", "Transcript"] },
+    { name: "Goldwater Scholarship", amount: 7500, matchScore: 80, winningOdds: 5, tier: "reach", school: "Any", categories: ["Research", "STEM", "Future"], notes: "Sophomores/juniors planning research careers. Needs research experience (UROP this year sets this up) and CU nomination.", list: "Sophomore+", deadline: "2028-01-30", deadlineEst: true, applicationUrl: "https://goldwaterscholarship.gov/", requirements: ["CU nomination", "Research essay", "3 recommendations", "Transcript"] },
+    { name: "NOAA Hollings Scholarship", amount: 19000, amountLabel: "$19,000 + paid internship", matchScore: 84, winningOdds: 8, tier: "reach", school: "Any", categories: ["Water/Sustainability", "Research", "Future"], notes: "Apply in sophomore year. Two years of tuition support plus a paid 10-week NOAA summer internship. Strong fit for water/environment.", list: "Sophomore+", deadline: "2028-01-31", deadlineEst: true, applicationUrl: "https://www.noaa.gov/office-education/hollings-scholarship", requirements: ["Online application", "Transcript", "2 recommendations", "Essays"] },
+    { name: "RMSAWWA James B. Warner Water Studies Scholarship", amount: 4000, matchScore: 90, winningOdds: 25, tier: "best", school: "Any", categories: ["Water/Sustainability", "State/Local", "Future"], notes: "Rocky Mountain Section AWWA. Must be at least a junior the following fall, at a CO/NM/WY school, and plan to stay in the region. Requires RMSAWWA student membership.", list: "Junior+", deadline: "2028-06-01", deadlineEst: true, applicationUrl: "https://rmsawwa.memberclicks.net/scholarships", requirements: ["RMSAWWA membership", "Online application", "Resume", "Transcript"] },
+    { name: "A&WMA Rocky Mountain States Section Scholarship", amount: 4000, amountLabel: "$2,000–$4,000", matchScore: 78, winningOdds: 25, tier: "worth", school: "Any", categories: ["Environmental", "State/Local", "Future"], notes: "Air & Waste Management Association. Juniors/seniors at CO/UT/NM/WY schools heading toward air-pollution or waste-management careers. Up to 4 awards.", list: "Junior+", deadline: "2028-04-01", deadlineEst: true, applicationUrl: "https://rmss.starchapter.com/Scholarship_Program", requirements: ["Application", "Transcript", "Essay", "Recommendation"] },
+
+    // ── 2026 CYCLE (archived once deadline passes) ──
     { name: "AWRA Scholarship", amount: 2000, matchScore: 90, winningOdds: 18, tier: "best", school: "Any", categories: ["Water/Sustainability","Environmental","STEM"], notes: "American Water Resources Association; perfect fit for water sustainability focus", list: "Recommended", deadline: "2026-04-23" , applicationUrl: "https://www.awra.org/Education/Scholarships/Education/Scholarships.aspx", requirements: ["Completed application", "Transcript", "Essay/statement", "Recommendation letter"] },
     { name: "SWCS Scholarship", amount: 2000, matchScore: 88, winningOdds: 20, tier: "best", school: "Any", categories: ["Environmental","Water/Sustainability"], notes: "Soil and Water Conservation Society; ideal for environmental engineering track", list: "Recommended", deadline: "2026-02-10" , applicationUrl: "https://www.swcs.org/en/careers-and-education/scholarships/", requirements: ["Completed application", "Transcript", "Essay/statement", "Recommendation letter"] },
     { name: "WEF Canham Graduate Award", amount: 5000, matchScore: 87, winningOdds: 12, tier: "best", school: "Any", categories: ["Water/Sustainability","Environmental","Engineering"], notes: "Water Environment Federation; strong alignment with water engineering career goals", list: "Recommended", deadline: "2026-03-01" , applicationUrl: "https://www.wef.org/awards-scholarships/", requirements: ["Completed application", "Transcript", "Essay/statement", "Recommendation letter"] },
@@ -812,7 +828,6 @@
     { name: "Zonta Amelia Earhart Fellowship", amount: 10000, matchScore: 67, winningOdds: 3, tier: "reach", school: "Any", categories: ["Women in STEM","Engineering","Academic Merit"], notes: "Primarily graduate level; check if undergraduate track available", list: "Additional", deadline: "2026-11-15" , applicationUrl: "https://www.zonta.org/Programs-and-Initiatives/Jane-M.-Klausman-Womens-Scholarship-Program", requirements: ["Completed application", "Transcript", "Essay/statement", "Recommendation letter"] },
     { name: "Climate Solutions Scholarship", amount: 3000, matchScore: 82, winningOdds: 11, tier: "worth", school: "Any", categories: ["Environmental","Water/Sustainability","Leadership"], notes: "Climate/sustainability focus; essay-heavy, strong interest match", list: "Additional", deadline: "2026-05-31" , applicationUrl: "https://www.climatereality.com/", requirements: ["Completed application", "Transcript", "Essay/statement", "Recommendation letter"] },
     { name: "FIRST Robotics Alumni Scholarship", amount: 2500, matchScore: 73, winningOdds: 10, tier: "worth", school: "Any", categories: ["STEM","Engineering","Leadership"], notes: "For FIRST Robotics participants; check eligibility", list: "Additional", deadline: "2026-04-15" , applicationUrl: "https://scholarships.com/search/first-robotics-alumni-scholarship", requirements: ["Completed application", "Transcript", "Essay/statement", "Recommendation letter"] },
-    { name: "AXA Achievement Scholarship", amount: 10000, matchScore: 71, winningOdds: 3, tier: "reach", school: "Any", categories: ["Academic Merit","Leadership","Community Service"], notes: "Community achievement focus; competitive national pool", list: "Additional", deadline: "2026-12-15" , applicationUrl: "https://www.axa-achievement.com/", requirements: ["Application form", "Essay (250 words)", "Transcript", "1 recommendation"] },
     { name: "Davidson Fellows Scholarship", amount: 25000, matchScore: 66, winningOdds: 2, tier: "reach", school: "Any", categories: ["STEM","Academic Merit","Engineering"], notes: "For exceptional STEM projects; requires significant original work", list: "Additional", deadline: "2026-02-13" , applicationUrl: "https://www.davidsonfellows.org/", requirements: ["Nomination form", "Project description", "Recommendations (3)", "Interview"] },
     { name: "Siemens Competition", amount: 100000, matchScore: 60, winningOdds: 1, tier: "reach", school: "Any", categories: ["STEM","Engineering","Academic Merit"], notes: "Top STEM competition; requires independent research project", list: "Additional", deadline: "2026-09-30" , applicationUrl: "https://www.siemens.com/global/en/company/sustainability/education/siemens-competition.html", requirements: ["Project report", "Video presentation", "Recommendation letter"] },
     { name: "Jack Kent Cooke Scholarship", amount: 40000, matchScore: 74, winningOdds: 1, tier: "reach", school: "Any", categories: ["Academic Merit","Leadership","Community Service"], notes: "Full scholarship for high-achieving, financially challenged students", list: "Additional", deadline: "2026-09-25" , applicationUrl: "https://www.jkcf.org/scholarships/", requirements: ["Common App", "Essays (2)", "Transcript", "Recommendations"] },
@@ -830,7 +845,6 @@
     { name: "H.U. Lee Scholarship Foundation", amount: 3000, matchScore: 88, winningOdds: 22, tier: "best", school: "Any", categories: ["Martial Arts","Academic Merit","Leadership"], notes: "American Taekwondo Association; martial arts practitioners with strong academics and character", list: "Additional", deadline: "2026-04-15" , applicationUrl: "https://www.hulee.org/", requirements: ["Completed application", "Transcript", "Essay/statement", "Recommendation letter"] },
     { name: "EREF (Environmental Research & Education Foundation)", amount: 3500, matchScore: 84, winningOdds: 18, tier: "best", school: "Any", categories: ["Environmental","Engineering","Sustainability"], notes: "Multi-year renewable scholarships for environmental research and circular economy focus", list: "Additional", deadline: "2026-04-15" , applicationUrl: "https://www.erefdn.org/", requirements: ["Completed application", "Transcript", "Essay/statement", "Recommendation letter"] },
     { name: "Upper Yampa Water Conservancy District - John Fetcher Memorial", amount: 5000, matchScore: 89, winningOdds: 24, tier: "best", school: "Any", categories: ["Water/Sustainability","Engineering","State/Local"], notes: "Colorado water-related careers; preference for juniors/seniors in water-related majors; NW Colorado residents preferred", list: "Additional", deadline: "2026-05-23" , applicationUrl: "https://scholarships.com/search/upper-yampa-water-conservancy-district-john-fetcher-memorial", requirements: ["Completed application", "Transcript", "Essay/statement", "Recommendation letter"] },
-    { name: "AWRA Colorado - Rich Herbert Memorial Scholarship", amount: 2500, matchScore: 87, winningOdds: 20, tier: "best", school: "Any", categories: ["Water/Sustainability","Engineering","State/Local"], notes: "Colorado resident; research/study in hydrology, engineering, water law, water resources; requires presentation at AWRA-CO symposium", list: "Additional", deadline: "2026-12-31" , applicationUrl: "https://www.awra.org/", requirements: ["Completed application", "Transcript", "Essay/statement", "Recommendation letter"] },
     { name: "ACP Foundation College Scholarship", amount: 6000, matchScore: 86, winningOdds: 21, tier: "best", school: "Any", categories: ["Martial Arts","Academic Merit","Leadership","Community Service"], notes: "1+ years martial arts training; evaluates academics, leadership, extracurriculars, community involvement, martial arts accomplishments", list: "Additional", deadline: "2026-07-31" , applicationUrl: "https://www.taekwondo.com/", requirements: ["Completed application", "Transcript", "Essay/statement", "Recommendation letter"] },
     { name: "NEHA/AAS Environmental Health Scholarships", amount: 2000, matchScore: 82, winningOdds: 17, tier: "worth", school: "Any", categories: ["Environmental","Engineering","Water/Sustainability"], notes: "Undergraduate/grad in environmental health, water quality, climate resilience; NEHA member status typically required", list: "Additional", deadline: "2026-04-30" , applicationUrl: "https://www.neha.org/", requirements: ["Completed application", "Transcript", "Essay/statement", "Recommendation letter"] },
     { name: "AEE Foundation - Association of Energy Engineers Local Chapter", amount: 1500, matchScore: 80, winningOdds: 21, tier: "worth", school: "Any", categories: ["Engineering","Energy","State/Local"], notes: "Energy efficiency & sustainability focus; access through local Colorado AEE chapter with varying deadlines", list: "Additional", deadline: "2026-04-26" , applicationUrl: "https://scholarships.com/search/aee-foundation-association-of-energy-engineers-local-chapter", requirements: ["Completed application", "Transcript", "Essay/statement", "Recommendation letter"] },
@@ -898,8 +912,8 @@
     { name: "Excellence in Undergraduate Research Award", amount: 3500, matchScore: 78, winningOdds: 14, tier: "worth", school: "Any", categories: ["Research", "Academic Excellence"], notes: "For students engaged in research; multiple opportunities nationwide", list: "Batch 2", deadline: "2026-05-31", applicationUrl: "https://scholarships.com/search/excellence-in-undergraduate-research-award", requirements: ["Completed application", "Transcript", "Essay/statement"] },
     { name: "Student Leadership in Sustainability Award", amount: 2500, matchScore: 82, winningOdds: 17, tier: "worth", school: "Any", categories: ["Leadership", "Sustainability"], notes: "Leadership in sustainability initiatives on campus/community", list: "Batch 2", deadline: "2026-06-15", applicationUrl: "https://scholarships.com/search/student-leadership-in-sustainability-award", requirements: ["Completed application", "Transcript", "Essay/statement"] },
     { name: "Society of Women Engineers Scholarship", amount: 2000, matchScore: 90, winningOdds: 20, tier: "best", school: "Any", categories: ["Women in STEM", "Engineering", "Academic Merit"], notes: "SWE national scholarship; nonrenewable. AWARDED.", list: "Awarded", deadline: "2026-03-31", applicationUrl: "https://swe.org/scholarships/", requirements: ["Completed application", "Transcript", "Essay/statement", "Recommendation letter"] },
-    { name: "Norlin Scholarship", amount: 6000, matchScore: 92, winningOdds: 25, tier: "best", school: "CU Boulder", categories: ["Academic Merit", "Leadership", "Service"], notes: "CU Boulder merit scholarship; renewable. AWARDED.", list: "Awarded", deadline: "2026-02-01", applicationUrl: "https://www.colorado.edu/scholarships/", requirements: ["Completed application", "Transcript"] },
-    { name: "CU Esteemed Scholars-Hale", amount: 4000, matchScore: 91, winningOdds: 25, tier: "best", school: "CU Boulder", categories: ["Academic Merit", "Leadership"], notes: "CU Boulder Esteemed Scholars program - Hale award; renewable. AWARDED.", list: "Awarded", deadline: "2026-02-01", applicationUrl: "https://www.colorado.edu/scholarships/", requirements: ["Completed application", "Transcript"] },
+    { name: "Norlin Scholarship", amount: 6000, matchScore: 92, winningOdds: 25, tier: "best", school: "CU Boulder", categories: ["Academic Merit", "Leadership", "Service"], notes: "CU Boulder merit scholarship; renewable. AWARDED. Keep GPA/credit-hour requirements to renew.", list: "Awarded", deadline: "2026-02-01", applicationUrl: "https://www.colorado.edu/scholarships/", requirements: ["Completed application", "Transcript"] },
+    { name: "CU Esteemed Scholars-Hale", amount: 4000, matchScore: 91, winningOdds: 25, tier: "best", school: "CU Boulder", categories: ["Academic Merit", "Leadership"], notes: "CU Boulder Esteemed Scholars program - Hale award; renewable. AWARDED. Keep renewal requirements.", list: "Awarded", deadline: "2026-02-01", applicationUrl: "https://www.colorado.edu/scholarships/", requirements: ["Completed application", "Transcript"] },
     { name: "Litz Scholarship", amount: 2500, matchScore: 88, winningOdds: 22, tier: "best", school: "CU Boulder", categories: ["Academic Merit", "Financial Need"], notes: "CU Boulder Litz Scholarship; nonrenewable. AWARDED.", list: "Awarded", deadline: "2026-02-01", applicationUrl: "https://www.colorado.edu/scholarships/", requirements: ["Completed application", "Transcript"] },
 ];
 
@@ -933,7 +947,15 @@
   }
 
   function getStatus(name) {
-    return loadStatuses()[name] || 'Not Started';
+    const app = getApplicationData(name);
+    if (app.status && app.status !== 'Not Started') return app.status;
+    const legacy = loadStatuses()[name];
+    if (legacy) return legacy;
+    return defaultStatus(name);
+  }
+  function defaultStatus(name) {
+    const s = scholarships.find(x => x.name === name);
+    return s && s.list === 'Awarded' ? 'Awarded' : 'Not Started';
   }
 
   // ═══════════════════════════════════════════════════════
@@ -992,6 +1014,18 @@
           !s.notes.toLowerCase().includes(term) &&
           !s.categories.some(c => c.toLowerCase().includes(term))) return false;
 
+      const archived = s.list !== 'Awarded' && getDaysUntil(s.deadline) < 0;
+      if (currentFilter === 'archived') return archived;
+      if (currentFilter === 'awarded') return s.list === 'Awarded';
+      if (currentFilter === 'applied') {
+        const st = getStatus(s.name);
+        return st === 'Applied' || st === 'Awarded';
+      }
+      if (archived) return false;
+      if (s.list === 'Awarded') return false;
+      const future = s.list === 'Sophomore+' || s.list === 'Junior+';
+      if (currentFilter === 'future') return future;
+      if (future) return false;
       if (currentFilter === 'best') return s.tier === 'best';
       if (currentFilter === 'worth') return s.tier === 'worth';
       if (currentFilter === 'reach') return s.tier === 'reach';
@@ -1037,8 +1071,7 @@
     const tierClasses = { best: 'tier-best', worth: 'tier-worth', reach: 'tier-reach' };
 
     // Get application status
-    const appData = getApplicationData(s.name);
-    const appStatus = appData.status;
+    const appStatus = getStatus(s.name);
     const appBadgeClass = appStatus === 'Applied' || appStatus === 'Awarded' ? appStatus.toLowerCase() : '';
     const appBadgeText = appStatus !== 'Not Started' && appStatus !== 'In Progress' ? appStatus : '';
 
@@ -1048,14 +1081,14 @@
         <div class="deadline-banner ${dlClass}">
           <span>
             <span class="dl-icon">${dlIcon}</span>
-            <span class="dl-date-str">Deadline: ${dlDate}</span>
+            <span class="dl-date-str">Deadline: ${dlDate}${s.deadlineEst ? ' (est.)' : ''}</span>
           </span>
           <span class="dl-countdown">${countdown}</span>
         </div>
         <div class="card-body">
           <div class="card-top">
             <div class="card-name">${s.name}</div>
-            <div class="card-amount">$${s.amount.toLocaleString()}</div>
+            <div class="card-amount">${s.amountLabel || '$' + s.amount.toLocaleString()}</div>
           </div>
           <span class="tier-badge ${tierClasses[s.tier]}">${tierLabels[s.tier]}</span>
           <div class="score-row">
@@ -1085,11 +1118,14 @@
 
   function handleStatusChange(el) {
     saveStatus(el.dataset.name, el.value);
+    saveApplicationField(el.dataset.name, 'status', el.value);
+    updateStats();
   }
 
   function updateStats() {
-    const totalVal = scholarships.reduce((sum, s) => sum + s.amount, 0);
-    const upcoming = scholarships.filter(s => getDaysUntil(s.deadline) >= 0).length;
+    const active = scholarships.filter(s => s.list !== 'Awarded' && getDaysUntil(s.deadline) >= 0);
+    const totalVal = active.reduce((sum, s) => sum + s.amount, 0);
+    const upcoming = active.length;
     const urgent = scholarships.filter(s => {
       const d = getDaysUntil(s.deadline);
       return d >= 0 && d <= 30;
@@ -1097,9 +1133,9 @@
     
     // Count applications submitted
     const appData = loadApplicationData();
-    const applied = Object.values(appData).filter(a => a.status === 'Applied' || a.status === 'Awarded').length;
+    const applied = scholarships.filter(s => ['Applied','Awarded'].includes(getStatus(s.name))).length;
     
-    document.getElementById('totalCount').textContent = scholarships.length;
+    document.getElementById('totalCount').textContent = active.length;
     document.getElementById('totalValue').textContent = '$' + totalVal.toLocaleString();
     document.getElementById('appliedCount').textContent = applied;
     document.getElementById('upcomingCount').textContent = upcoming;
@@ -1129,7 +1165,8 @@
       reach: 'Reach Opportunities',
       calpoly: 'Cal Poly Scholarships',
       applied: 'Applications Submitted',
-      archived: 'Archived (Past Deadlines)'
+      archived: 'Archived (Past Deadlines)',
+      future: 'Eligible Sophomore Year or Later'
     };
     document.getElementById('sectionTitle').textContent = titles[currentFilter] || 'All Scholarships';
   }
@@ -1201,6 +1238,7 @@
     if (!scholarship) return;
 
     const appData = getApplicationData(scholarshipName);
+    appData.status = getStatus(scholarshipName);
 
     // Set modal title
     document.getElementById('modalTitle').textContent = scholarship.name;
@@ -1218,7 +1256,7 @@
     document.getElementById('scholarshipInfo').innerHTML = `
       <div class="info-item">
         <div class="info-label">Award Amount</div>
-        <div class="info-value amount">$${scholarship.amount.toLocaleString()}</div>
+        <div class="info-value amount">${scholarship.amountLabel || '$' + scholarship.amount.toLocaleString()}</div>
       </div>
       <div class="info-item">
         <div class="info-label">Match Score</div>
